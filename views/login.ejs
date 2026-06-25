@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+</head>
+<body>
+    <h2>Login</h2>
+
+    <p id="error-msg" style="display:none; color:red;">Incorrect password. Redirecting...</p>
+
+    <form id="loginForm">
+        <div>
+            <label>Email</label><br>
+            <input type="text" name="email" placeholder="Enter email">
+        </div>
+        <br>
+        <div>
+            <label>Password</label><br>
+            <input type="password" id="passwordField" name="password" placeholder="Enter password">
+        </div>
+        <br>
+        <input type="submit" value="Log In">
+    </form>
+
+    <p>Don't have an account? <a href="/signup">Sign up</a></p>
+
+    <script>
+        const CORRECT_PASSWORD = "test123";
+
+        document.getElementById("loginForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+            const password = document.getElementById("passwordField").value;
+            const errorMsg = document.getElementById("error-msg");
+
+            if (password !== CORRECT_PASSWORD) {
+                errorMsg.style.display = "block";
+                setTimeout(() => {
+                    window.location.href = "/";  // wrong password → home route
+                }, 1500);
+            } else {
+                window.location.href = "/home";  // correct → dashboard
+            }
+        });
+    </script>
+</body>
+</html>
